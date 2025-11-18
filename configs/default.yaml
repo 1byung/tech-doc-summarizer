@@ -1,0 +1,73 @@
+# Tech Doc Summarizer 기본 설정
+
+# 크롤링 설정
+crawling:
+  delay: 1.0  # 요청 간 대기 시간 (초)
+  max_retries: 3
+  timeout: 30
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+
+# 요약 설정
+summarization:
+  default_model: "gpt-4-turbo-preview"  # or "gemini-pro"
+  default_language: "ko"
+  max_length: 500  # 최대 요약 길이 (단어)
+  temperature: 0.7
+
+# 번역 설정
+translation:
+  default_source: "auto"
+  default_target: "ko"
+  batch_size: 10
+
+# 데이터베이스 설정
+database:
+  path: "data/tech_docs.db"
+  backup_path: "data/backups/"
+
+# 로깅 설정
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "logs/app.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# 캐시 설정
+cache:
+  enabled: true
+  path: "data/cache/"
+  ttl: 86400  # Time to live (초), 24시간
+
+# 스케줄링 설정
+scheduling:
+  enabled: false
+  interval: 3600  # 1시간마다
+  sources:
+    - github
+    - medium
+    - arxiv
+
+# 소스별 설정
+sources:
+  github:
+    enabled: true
+    languages:
+      - python
+      - javascript
+      - typescript
+    max_results: 20
+
+  medium:
+    enabled: true
+    tags:
+      - machine-learning
+      - artificial-intelligence
+      - python
+    max_results: 20
+
+  arxiv:
+    enabled: true
+    categories:
+      - cs.AI  # Artificial Intelligence
+      - cs.LG  # Machine Learning
+      - cs.CL  # Computation and Language
+    max_results: 10
